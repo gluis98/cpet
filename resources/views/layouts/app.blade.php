@@ -212,7 +212,7 @@
                                 @empty
                                     <div class="px-4 py-6 text-center text-sm text-slate-500">Sin notificaciones pendientes</div>
                                 @endforelse
-                            </div>
+                                </div>
                             <a href="{{ route('home') }}" class="block border-t border-slate-100 px-4 py-2.5 text-center text-sm font-semibold text-brand-700 hover:bg-brand-50">Ver dashboard</a>
                             </div>
                         </div>
@@ -240,7 +240,7 @@
             © {{ date('Y') }} CPET · Policía del Estado Trujillo ·
             <a href="https://www.instagram.com/adsyssystems/" target="_blank" rel="noopener" class="font-medium text-brand-700 hover:text-accent-600">Adsys Sistemas</a>
         </footer>
-    </div>
+        </div>
     </div>
 
 @include('partials.reportes-modal')

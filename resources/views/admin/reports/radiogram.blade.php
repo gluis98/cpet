@@ -240,6 +240,7 @@
     $estacionTxt = $estacion ?? '________________';
     $especificoTxt = $especifico ?? null;
     $inicialesTxt = $iniciales ?? '';
+    $numeroGaceta = trim((string) (($entidad ?? null)?->numero_gaceta ?? ''));
 @endphp
 
 <div class="actions">
@@ -286,7 +287,8 @@
                     PRESTARÁ SU SERVICIO EN:
                     <span class="destacado">{{ $estacionTxt }}</span>@if($especificoTxt),
                     ESPECÍFICAMENTE EN <span class="destacado">{{ $especificoTxt }}</span>@endif.
-                    IGUALMENTE HAGO DE SU CONOCIMIENTO QUE DEBERÁ PRESENTARSE EN SU UNIDAD DE DESTINO.
+                    IGUALMENTE HAGO DE SU CONOCIMIENTO QUE DEBERÁ PRESENTARSE EN SU UNIDAD DE DESTINO.@if($numeroGaceta !== '')
+                    CARGOS ASIGNADOS BAJO NÚMERO DE GACETA: <strong>{{ $numeroGaceta }}</strong>.@endif
                 </p>
 
                 <p class="cumplase">CÚMPLASE:</p>

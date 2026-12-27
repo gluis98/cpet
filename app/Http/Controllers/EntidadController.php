@@ -23,6 +23,10 @@ class EntidadController extends Controller
         $data = $request->validate([
             'director_general' => ['nullable', 'string', 'max:255'],
             'rrhh' => ['nullable', 'string', 'max:255'],
+            'numero_gaceta' => ['required', 'string', 'max:100'],
+        ], [
+            'numero_gaceta.required' => 'Debe indicar el número de gaceta que respalda este cambio.',
+            'numero_gaceta.max' => 'El número de gaceta no debe superar los 100 caracteres.',
         ]);
 
         $entidad = $this->current();
@@ -33,6 +37,7 @@ class EntidadController extends Controller
             'rrhh' => filled($data['rrhh'] ?? null)
                 ? trim((string) $data['rrhh'])
                 : null,
+            'numero_gaceta' => trim((string) $data['numero_gaceta']),
         ]);
         $entidad->save();
 

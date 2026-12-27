@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $id
  * @property string|null $director_general
  * @property string|null $rrhh
+ * @property string|null $numero_gaceta
  *
  * @package App\Models
  */
@@ -24,6 +25,7 @@ class Entidad extends Model
 
 	protected $fillable = [
 		'director_general',
-		'rrhh'
+		'rrhh',
+		'numero_gaceta'
 	];
 }

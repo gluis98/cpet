@@ -37,6 +37,10 @@
                            value="{{ old('rrhh', $entidad->rrhh) }}">
                 </div>
             </div>
+            <p class="mb-4 text-sm text-slate-600">
+                Cargos asignados bajo número de gaceta:
+                <strong id="numero-gaceta-guardado">{{ $entidad->numero_gaceta ?: 'Sin registrar' }}</strong>
+            </p>
             <div class="text-right">
                 <button type="submit" class="btn btn-primary btn-lg" id="btn-submit">
                     <i class="fas fa-save"></i> Guardar
@@ -51,11 +55,51 @@
 <script>
 $(document).ready(function () {
     var apiBase = @json(url('api'));
+    var guardando = false;
 
     $('#form-entidad').on('submit', function (e) {
         e.preventDefault();
+        if (guardando) {
+            return;
+        }
+
         var formData = new FormData(this);
         formData.append('_method', 'PUT');
+        guardando = true;
+
+        Swal.fire({
+            title: 'Confirmar cambio',
+            text: 'Indique el número de gaceta que respalda este cambio en los cargos de la entidad.',
+            input: 'text',
+            inputPlaceholder: 'Número de gaceta',
+            inputAttributes: {
+                maxlength: 100,
+                autocapitalize: 'off'
+            },
+            showCancelButton: true,
+            confirmButtonText: 'Confirmar y guardar',
+            cancelButtonText: 'Cancelar',
+            inputValidator: function (value) {
+                var numero = String(value || '').trim();
+                if (!numero) {
+                    return 'Debe indicar el número de gaceta.';
+                }
+                if (numero.length > 100) {
+                    return 'El número de gaceta no debe superar los 100 caracteres.';
+                }
+            }
+        }).then(function (result) {
+            if (!result.isConfirmed) {
+                guardando = false;
+                return;
+            }
+            formData.set('numero_gaceta', String(result.value).trim());
+            guardar(formData);
+        });
+    });
+
+    function guardar(formData) {
+        $('#btn-submit').prop('disabled', true);
 
         fetch(apiBase + '/entidad', {
             method: 'POST',
@@ -83,12 +127,17 @@ $(document).ready(function () {
                 if (res.data.entidad) {
                     $('#director_general').val(res.data.entidad.director_general || '');
                     $('#rrhh').val(res.data.entidad.rrhh || '');
+                    $('#numero-gaceta-guardado').text(res.data.entidad.numero_gaceta || 'Sin registrar');
                 }
             })
             .catch(function () {
                 Swal.fire({ icon: 'error', title: 'Error', text: 'No se pudo conectar con el servidor.' });
+            })
+            .finally(function () {
+                guardando = false;
+                $('#btn-submit').prop('disabled', false);
             });
-    });
+    }
 });
 </script>
 @endsection
