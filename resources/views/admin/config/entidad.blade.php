@@ -40,6 +40,7 @@
             <p class="mb-4 text-sm text-slate-600">
                 Cargos asignados bajo número de gaceta:
                 <strong id="numero-gaceta-guardado">{{ $entidad->numero_gaceta ?: 'Sin registrar' }}</strong>
+                <span id="fecha-gaceta-guardada">@if($entidad->fechaGacetaFormateada()) de fecha <strong>{{ $entidad->fechaGacetaFormateada() }}</strong>@endif</span>
             </p>
             <div class="text-right">
                 <button type="submit" class="btn btn-primary btn-lg" id="btn-submit">
@@ -69,31 +70,75 @@ $(document).ready(function () {
 
         Swal.fire({
             title: 'Confirmar cambio',
-            text: 'Indique el número de gaceta que respalda este cambio en los cargos de la entidad.',
-            input: 'text',
-            inputPlaceholder: 'Número de gaceta',
-            inputAttributes: {
-                maxlength: 100,
-                autocapitalize: 'off'
-            },
+            html: '<p style="margin-bottom:16px;">Indique el número y la fecha de la gaceta que respalda este cambio en los cargos de la entidad.</p>' +
+                '<div style="text-align:left;margin-bottom:12px;">' +
+                '<label for="swal-numero-gaceta" style="display:block;font-weight:600;">Número de gaceta</label>' +
+                '<input type="text" id="swal-numero-gaceta" class="swal2-input" style="width:100%;margin:6px 0 0;" maxlength="100" autocapitalize="off" placeholder="Número de gaceta">' +
+                '</div>' +
+                '<div style="text-align:left;">' +
+                '<label for="swal-fecha-gaceta" style="display:block;font-weight:600;">Fecha de la gaceta</label>' +
+                '<input type="date" id="swal-fecha-gaceta" class="swal2-input" style="width:100%;margin:6px 0 0;" min="1000-01-01" max="9999-12-31">' +
+                '</div>',
+            focusConfirm: false,
             showCancelButton: true,
             confirmButtonText: 'Confirmar y guardar',
             cancelButtonText: 'Cancelar',
-            inputValidator: function (value) {
-                var numero = String(value || '').trim();
+            didOpen: function (popup) {
+                var numero = popup.querySelector('#swal-numero-gaceta');
+                var fecha = popup.querySelector('#swal-fecha-gaceta');
+                numero.focus();
+                [numero, fecha].forEach(function (campo) {
+                    campo.addEventListener('input', function () {
+                        Swal.resetValidationMessage();
+                    });
+                    campo.addEventListener('change', function () {
+                        Swal.resetValidationMessage();
+                    });
+                });
+                numero.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        fecha.focus();
+                    }
+                });
+                fecha.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        Swal.clickConfirm();
+                    }
+                });
+            },
+            preConfirm: function () {
+                var numero = String(document.getElementById('swal-numero-gaceta').value || '').trim();
+                var campoFecha = document.getElementById('swal-fecha-gaceta');
+                var fecha = campoFecha.value;
+
                 if (!numero) {
-                    return 'Debe indicar el número de gaceta.';
+                    Swal.showValidationMessage('Debe indicar el número de gaceta.');
+                    return false;
                 }
                 if (numero.length > 100) {
-                    return 'El número de gaceta no debe superar los 100 caracteres.';
+                    Swal.showValidationMessage('El número de gaceta no debe superar los 100 caracteres.');
+                    return false;
                 }
+                if (!fecha) {
+                    Swal.showValidationMessage('Debe indicar la fecha de la gaceta.');
+                    return false;
+                }
+                if (!campoFecha.checkValidity()) {
+                    Swal.showValidationMessage('La fecha de la gaceta no es válida.');
+                    return false;
+                }
+
+                return { numero: numero, fecha: fecha };
             }
         }).then(function (result) {
             if (!result.isConfirmed) {
                 guardando = false;
                 return;
             }
-            formData.set('numero_gaceta', String(result.value).trim());
+            formData.set('numero_gaceta', result.value.numero);
+            formData.set('fecha_gaceta', result.value.fecha);
             guardar(formData);
         });
     });
@@ -128,6 +173,12 @@ $(document).ready(function () {
                     $('#director_general').val(res.data.entidad.director_general || '');
                     $('#rrhh').val(res.data.entidad.rrhh || '');
                     $('#numero-gaceta-guardado').text(res.data.entidad.numero_gaceta || 'Sin registrar');
+                    var fechaGuardada = $('#fecha-gaceta-guardada').empty();
+                    if (res.data.entidad.fecha_gaceta) {
+                        var partes = String(res.data.entidad.fecha_gaceta).substring(0, 10).split('-');
+                        fechaGuardada.append(document.createTextNode(' de fecha '));
+                        fechaGuardada.append($('<strong>').text(partes[2] + '/' + partes[1] + '/' + partes[0]));
+                    }
                 }
             })
             .catch(function () {

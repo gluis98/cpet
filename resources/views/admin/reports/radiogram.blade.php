@@ -199,6 +199,14 @@
             line-height: 1.3;
         }
 
+        .firma .gaceta {
+            margin: 3px 0 0;
+            font-size: 9.5px;
+            font-weight: 700;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
         .iniciales {
             margin-top: 10px;
             font-size: 9px;
@@ -287,8 +295,7 @@
                     PRESTARÁ SU SERVICIO EN:
                     <span class="destacado">{{ $estacionTxt }}</span>@if($especificoTxt),
                     ESPECÍFICAMENTE EN <span class="destacado">{{ $especificoTxt }}</span>@endif.
-                    IGUALMENTE HAGO DE SU CONOCIMIENTO QUE DEBERÁ PRESENTARSE EN SU UNIDAD DE DESTINO.@if($numeroGaceta !== '')
-                    CARGOS ASIGNADOS BAJO NÚMERO DE GACETA: <strong>{{ $numeroGaceta }}</strong>.@endif
+                    IGUALMENTE HAGO DE SU CONOCIMIENTO QUE DEBERÁ PRESENTARSE EN SU UNIDAD DE DESTINO.
                 </p>
 
                 <p class="cumplase">CÚMPLASE:</p>
@@ -299,6 +306,9 @@
                         DIRECTOR DE LA OFICINA DE TALENTO HUMANO DE LA DIRECCIÓN GENERAL<br>
                         DEL CUERPO DE POLICÍA DEL ESTADO TRUJILLO
                     </p>
+                    @if($numeroGaceta !== '')
+                        <p class="gaceta">PUBLICADA EN GACETA OFICIAL DEL ESTADO TRUJILLO N° {{ $numeroGaceta }}{{ ($entidad ?? null)?->fechaGacetaFormateada() ? ' DE FECHA '.$entidad->fechaGacetaFormateada() : '' }}</p>
+                    @endif
                 </div>
 
                 @if ($inicialesTxt !== '')

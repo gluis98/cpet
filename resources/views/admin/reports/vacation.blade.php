@@ -376,7 +376,7 @@
                     {{ $director }}<br>
                     <span class="cargo">
                         DIRECTOR GENERAL DEL CUERPO POLICÍA DEL ESTADO TRUJILLO<br>
-                        SEGÚN DECRETO N° 3755 DE FECHA 11/08/2022 Y PUBLICADA EN GACETA OFICIAL DEL ESTADO TRUJILLO N° 3839 DE FECHA 11/08/2022
+                        SEGÚN DECRETO N° 3755 DE FECHA 11/08/2022 Y PUBLICADA EN GACETA OFICIAL DEL ESTADO TRUJILLO N° {{ trim((string) (($entidad ?? null)?->numero_gaceta ?? '')) ?: '3839' }}{{ isset($entidad) ? $entidad->sufijoFechaGaceta() : ' DE FECHA 11/08/2022' }}
                     </span>
                 </p>
             </div>

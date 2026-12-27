@@ -24,9 +24,14 @@ class EntidadController extends Controller
             'director_general' => ['nullable', 'string', 'max:255'],
             'rrhh' => ['nullable', 'string', 'max:255'],
             'numero_gaceta' => ['required', 'string', 'max:100'],
+            'fecha_gaceta' => ['required', 'date_format:Y-m-d', 'after_or_equal:1000-01-01', 'before_or_equal:9999-12-31'],
         ], [
             'numero_gaceta.required' => 'Debe indicar el número de gaceta que respalda este cambio.',
             'numero_gaceta.max' => 'El número de gaceta no debe superar los 100 caracteres.',
+            'fecha_gaceta.required' => 'Debe indicar la fecha de la gaceta.',
+            'fecha_gaceta.date_format' => 'La fecha de la gaceta no es válida.',
+            'fecha_gaceta.after_or_equal' => 'La fecha de la gaceta no es válida.',
+            'fecha_gaceta.before_or_equal' => 'La fecha de la gaceta no es válida.',
         ]);
 
         $entidad = $this->current();
@@ -38,6 +43,7 @@ class EntidadController extends Controller
                 ? trim((string) $data['rrhh'])
                 : null,
             'numero_gaceta' => trim((string) $data['numero_gaceta']),
+            'fecha_gaceta' => $data['fecha_gaceta'],
         ]);
         $entidad->save();
 
