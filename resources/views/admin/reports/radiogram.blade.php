@@ -205,6 +205,7 @@
             font-weight: 700;
             line-height: 1.3;
             overflow-wrap: anywhere;
+            white-space: pre-line;
         }
 
         .iniciales {
@@ -248,7 +249,7 @@
     $estacionTxt = $estacion ?? '________________';
     $especificoTxt = $especifico ?? null;
     $inicialesTxt = $iniciales ?? '';
-    $numeroGaceta = trim((string) (($entidad ?? null)?->numero_gaceta ?? ''));
+    $textoGaceta = ($entidad ?? null)?->textoGacetaReporte() ?? '';
 @endphp
 
 <div class="actions">
@@ -306,8 +307,8 @@
                         DIRECTOR DE LA OFICINA DE TALENTO HUMANO DE LA DIRECCIÓN GENERAL<br>
                         DEL CUERPO DE POLICÍA DEL ESTADO TRUJILLO
                     </p>
-                    @if($numeroGaceta !== '')
-                        <p class="gaceta">PUBLICADA EN GACETA OFICIAL DEL ESTADO TRUJILLO N° {{ $numeroGaceta }}{{ ($entidad ?? null)?->fechaGacetaFormateada() ? ' DE FECHA '.$entidad->fechaGacetaFormateada() : '' }}</p>
+                    @if($textoGaceta !== '')
+                        <p class="gaceta">{{ $textoGaceta }}</p>
                     @endif
                 </div>
 

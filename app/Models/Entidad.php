@@ -6,16 +6,18 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 /**
  * Class Entidad
- * 
+ *
  * @property int $id
  * @property string|null $director_general
  * @property string|null $rrhh
  * @property string|null $numero_gaceta
  * @property string|null $fecha_gaceta
+ * @property string|null $texto_gaceta
  *
  * @package App\Models
  */
@@ -28,28 +30,42 @@ class Entidad extends Model
 		'director_general',
 		'rrhh',
 		'numero_gaceta',
-		'fecha_gaceta'
-    ];
+		'fecha_gaceta',
+		'texto_gaceta',
+	];
 
 	public function fechaGacetaFormateada(): ?string
 	{
 		if (filled($this->fecha_gaceta)) {
-			return \Carbon\Carbon::parse($this->fecha_gaceta)->format('d/m/Y');
+			return Carbon::parse($this->fecha_gaceta)->format('d/m/Y');
 		}
 
 		return null;
 	}
 
-	public function sufijoFechaGaceta(): string
+	public function textoGacetaReporte(): string
 	{
-		$fecha = $this->fechaGacetaFormateada();
-		$numero = trim((string) ($this->numero_gaceta ?? ''));
+		$texto = trim((string) ($this->texto_gaceta ?? ''));
+		if ($texto !== '') {
+			return $texto;
+		}
 
-		// Conserva la fecha original mientras se imprima la gaceta original.
-		if ($fecha === null && ($numero === '' || $numero === '3839')) {
+		$numero = trim((string) ($this->numero_gaceta ?? ''));
+		if ($numero !== '' && preg_match('/\p{L}/u', $numero)) {
+			return $numero;
+		}
+
+		$numero = $numero !== '' ? $numero : '3839';
+		$fecha = $this->fechaGacetaFormateada();
+		if ($fecha === null && $numero === '3839') {
 			$fecha = '11/08/2022';
 		}
 
-		return $fecha !== null ? ' DE FECHA '.$fecha : '';
+		$texto = 'SEGÚN CONSTA EN DECRETO N° 3755 DE FECHA 11/08/2022 Y PUBLICADA EN GACETA OFICIAL DEL ESTADO TRUJILLO N° '.$numero;
+		if ($fecha !== null) {
+			$texto .= ' DE FECHA '.$fecha;
+		}
+
+		return $texto;
 	}
 }

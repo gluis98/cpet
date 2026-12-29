@@ -167,11 +167,13 @@
 
         .firma .decreto {
             margin: 6px auto 0;
-            max-width: 420px;
+            max-width: 92%;
             font-size: 9px;
             font-weight: 700;
             line-height: 1.3;
             text-transform: uppercase;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
         }
 
         .iniciales {
@@ -286,10 +288,7 @@
             <div class="firma">
                 <p class="nombre">{{ mb_strtoupper($director) }}</p>
                 <p class="cargo">DIRECTOR GENERAL DEL CUERPO DE POLICÍA DEL ESTADO TRUJILLO</p>
-                <p class="decreto">
-                    SEGÚN CONSTA EN DECRETO N° 3755 DE FECHA 11/08/2022 Y PUBLICADA EN GACETA OFICIAL
-                    DEL ESTADO TRUJILLO N° {{ trim((string) (($entidad ?? null)?->numero_gaceta ?? '')) ?: '3839' }}{{ isset($entidad) ? $entidad->sufijoFechaGaceta() : ' DE FECHA 11/08/2022' }}.
-                </p>
+                <p class="decreto">{{ ($entidad ?? null)?->textoGacetaReporte() ?? 'SEGÚN CONSTA EN DECRETO N° 3755 DE FECHA 11/08/2022 Y PUBLICADA EN GACETA OFICIAL DEL ESTADO TRUJILLO N° 3839 DE FECHA 11/08/2022' }}</p>
             </div>
 
             @if ($iniciales !== '')
