@@ -167,10 +167,10 @@
 
         .firma .decreto {
             margin: 6px auto 0;
-            max-width: 92%;
-            font-size: 9px;
+            max-width: 96%;
+            font-size: 10px;
             font-weight: 700;
-            line-height: 1.3;
+            line-height: 1.35;
             text-transform: uppercase;
             white-space: pre-line;
             overflow-wrap: anywhere;
@@ -208,7 +208,7 @@
                 height: 100%;
                 min-height: 0;
                 max-height: 100%;
-                padding: 6mm 8mm 7mm;
+                padding: 6mm 8mm 8mm;
                 overflow: visible;
             }
 
@@ -288,7 +288,7 @@
             <div class="firma">
                 <p class="nombre">{{ mb_strtoupper($director) }}</p>
                 <p class="cargo">DIRECTOR GENERAL DEL CUERPO DE POLICÍA DEL ESTADO TRUJILLO</p>
-                <p class="decreto">{{ ($entidad ?? null)?->textoGacetaReporte() ?? 'SEGÚN CONSTA EN DECRETO N° 3755 DE FECHA 11/08/2022 Y PUBLICADA EN GACETA OFICIAL DEL ESTADO TRUJILLO N° 3839 DE FECHA 11/08/2022' }}</p>
+                <p class="decreto">{{ $textoGaceta ?? (($entidad ?? null)?->textoGacetaReporte() ?? '') }}</p>
             </div>
 
             @if ($iniciales !== '')

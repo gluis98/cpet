@@ -151,6 +151,7 @@ class ReportesController extends Controller
             'nombramiento' => $nombramiento,
             'funcionario' => $funcionario,
             'entidad' => $entidad,
+            'textoGaceta' => $entidad->textoGacetaReporte(),
             'director' => $director,
             'destinatario' => $destinatario !== '' ? $destinatario : '________________________',
             'cedula' => $funcionario?->documento_identidad ?? '—',
