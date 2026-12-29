@@ -21,7 +21,7 @@
                 <p class="mb-0 text-muted">
                     Estos nombres se usan en la firma de la boleta de vacaciones (comandante / director general)
                     y en radiogramas (director de talento humano). El texto de gaceta se imprime completo al pie
-                    de radiogramas, nombramientos y boletas de vacaciones.
+                    de nombramientos y boletas de vacaciones.
                 </p>
             </div>
             <div class="row">
@@ -89,7 +89,7 @@ $(document).ready(function () {
 
         Swal.fire({
             title: 'Confirmar cambio',
-            html: '<p style="margin-bottom:12px;">Este texto se imprimirá al pie de radiogramas, nombramientos y boletas de vacaciones:</p>' +
+            html: '<p style="margin-bottom:12px;">Este texto se imprimirá al pie de nombramientos y boletas de vacaciones:</p>' +
                 '<p id="swal-texto-gaceta" style="text-align:left;white-space:pre-wrap;font-weight:600;"></p>',
             showCancelButton: true,
             confirmButtonText: 'Confirmar y guardar',

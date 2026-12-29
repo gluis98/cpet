@@ -199,15 +199,6 @@
             line-height: 1.3;
         }
 
-        .firma .gaceta {
-            margin: 3px 0 0;
-            font-size: 9.5px;
-            font-weight: 700;
-            line-height: 1.3;
-            overflow-wrap: anywhere;
-            white-space: pre-line;
-        }
-
         .iniciales {
             margin-top: 10px;
             font-size: 9px;
@@ -249,7 +240,6 @@
     $estacionTxt = $estacion ?? '________________';
     $especificoTxt = $especifico ?? null;
     $inicialesTxt = $iniciales ?? '';
-    $textoGaceta = ($entidad ?? null)?->textoGacetaReporte() ?? '';
 @endphp
 
 <div class="actions">
@@ -307,9 +297,6 @@
                         DIRECTOR DE LA OFICINA DE TALENTO HUMANO DE LA DIRECCIÓN GENERAL<br>
                         DEL CUERPO DE POLICÍA DEL ESTADO TRUJILLO
                     </p>
-                    @if($textoGaceta !== '')
-                        <p class="gaceta">{{ $textoGaceta }}</p>
-                    @endif
                 </div>
 
                 @if ($inicialesTxt !== '')
